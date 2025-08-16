@@ -1,0 +1,14 @@
+:root{--card:255 255 255;--card-dark:15 23 42}
+@media (prefers-reduced-motion: reduce){
+  *{animation-duration:0.001ms !important;animation-iteration-count:1!important;transition-duration:0.001ms!important;scroll-behavior:auto!important}
+}
+.fade{animation:fade .3s ease both}
+@keyframes fade{from{opacity:.0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.card{background-color:rgb(var(--card));}
+.dark .card{background-color:rgb(var(--card-dark));}
+.truncate-time .full{display:none}
+@media(min-width:640px){
+  .truncate-time .short{display:none}
+  .truncate-time .full{display:inline}
+}
+.mapbox{height:260px}
