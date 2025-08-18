@@ -20,7 +20,7 @@ const OSM_TILES = 'https://tile.openstreetmap.org/{z}/{x}/{y}.png';
 const UKHO_STATION_ID = '0244'; // Aberdeen default
 // Auto-detect dev vs prod environment
 const isDev = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
-const UKHO_BASE = isDev ? '/ukho' : 'https://admiraltyapi.azure-api.net/uktidalapi/api/v1';
+const UKHO_BASE = '/ukho';
 const UKHO_KEY = ''; // Will be loaded from settings or env
 
 const els = (sel, root=document)=>Array.from(root.querySelectorAll(sel));
@@ -317,15 +317,7 @@ function ukhoFetch(path) {
   const headers = { 'Accept': 'application/json' };
   
   // In dev, assume proxy handles auth; in prod, use settings key
-  if (!isDev) {
-    const key = appSettings.ukhoKey;
-    if (key) {
-      headers['Ocp-Apim-Subscription-Key'] = key;
-    } else {
-      // For demo purposes, allow calls without key (will get 401 error which is handled)
-      console.warn('No UKHO key configured - API calls will fail with 401');
-    }
-  }
+  // API key is now handled by nginx proxy in production
   
   return fetch(url, { headers, cache: 'no-store' });
 }
